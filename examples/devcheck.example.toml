@@ -1,0 +1,80 @@
+# Example configuration for dev-environment-health-checker (devcheck).
+# Copy this file to `devcheck.toml` and adjust values for your machine or project.
+# Paths may be absolute or relative to the config file directory.
+# Secret environment variable values are never printed or serialized.
+
+[python]
+min_version = "3.11.0"
+# max_version = "3.14.99"
+
+[disk]
+# Optional minimum free disk space thresholds in GiB.
+[[disk.paths]]
+path = "."
+min_free_gb = 2.0
+
+# [[disk.paths]]
+# path = "~"
+# min_free_gb = 5.0
+
+[env]
+# Required variables: missing or empty fails the check.
+required = [
+    "PATH",
+]
+# Optional variables: missing produces a warning rather than a failure.
+optional = []
+# Patterns or explicit variable names that must always be treated as sensitive.
+secret_names = [
+    "API_KEY",
+    "TOKEN",
+    "SECRET",
+    "PASSWORD",
+]
+
+[[tools]]
+name = "git"
+command = "git"
+version_args = ["--version"]
+required = true
+# min_version = "2.30.0"
+
+[[tools]]
+name = "docker"
+command = "docker"
+version_args = ["--version"]
+required = false
+
+[[tools]]
+name = "node"
+command = "node"
+version_args = ["--version"]
+required = false
+
+[[tools]]
+name = "npm"
+command = "npm"
+version_args = ["--version"]
+required = false
+
+[config_files]
+# Files that must exist (and optionally be valid TOML/JSON).
+# [[config_files.files]]
+# path = "pyproject.toml"
+# format = "toml"
+# required = true
+files = []
+
+[executables]
+# Explicit executable paths to verify exist and are executable.
+# [[executables.paths]]
+# name = "project-python"
+# path = ".venv/bin/python"
+# required = false
+paths = []
+
+[report]
+# Default output settings (can be overridden via CLI flags).
+format = "terminal"
+include_timestamp = true
+strict = false
