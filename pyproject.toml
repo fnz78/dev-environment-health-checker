@@ -11,7 +11,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [
-    { name = "fnz78", email = "farhannnazimfnz@gmail.com" },
+    { name = "fnz78" },
 ]
 keywords = ["diagnostics", "developer-tools", "environment", "health-check", "cli"]
 classifiers = [
